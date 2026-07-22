@@ -21,8 +21,22 @@ Recorrido didáctico de **embeddings estáticos** (Word2Vec) sobre un corpus per
 ## Requisitos
 
 - Python 3.10+
-- Corpus `lavoztextodump.txt` en la raíz del repo (no versionado; ~35 MB)
+- Corpus La Voz en la raíz como `lavoztextodump.txt`
 - GPU opcional pero recomendada para notebooks 2 y 4 en modo `full`
+
+### Corpus
+
+El dump viene comprimido en el repo (gzip, ~12 MB):
+
+```bash
+# desde la raíz del repo
+gunzip -k -c data/lavoztextodump.txt.gz > lavoztextodump.txt
+# o: gzip -dk data/lavoztextodump.txt.gz && mv data/lavoztextodump.txt .
+```
+
+SHA-256 del `.gz`: `55674b8e1277e9724197bec1b58a4865f1d78d669541b0c41ff52b84cb12c067`
+
+El `.txt` sin comprimir (~35 MB) no se versiona (está en `.gitignore`).
 
 ### Instalación
 
@@ -92,4 +106,4 @@ myslm/
 
 ## Licencia / uso académico
 
-Material de estudio (doctorado / ML). El corpus La Voz debe obtenerse por tu cuenta y respetar sus términos de uso; no se redistribuye en este repositorio.
+Material de estudio (doctorado / ML). El corpus periodístico se redistribuye solo como dump de texto comprimido para reproducibilidad didáctica; respetá los términos de la fuente original (La Voz).
