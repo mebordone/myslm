@@ -1,0 +1,63 @@
+============================================================
+EXPERIMENTO: lr_alto_d50
+Fecha: 2026-07-22T12:37:49
+============================================================
+
+--- Hiperparámetros ---
+  name: lr_alto_d50
+  learning_rate: 0.01
+  embedding_size: 50
+  epochs_max: 2000
+  patience: 40
+  batch_size: 32
+  window_size: 2
+  optimizer: Adam
+
+--- Datos ---
+  n_sentences: 14
+  vocab_size (|V|): 116
+  n_pairs: 636
+
+--- Entrenamiento ---
+  epochs_run: 228
+  best_loss: 1.994140
+  final_loss: 2.001486
+  early_stopped: True
+  wall_time_s: 2.24
+
+--- Calidad (similitud coseno) ---
+  mean_related: +0.3535
+  mean_unrelated: +0.0768
+  gap (rel - unrel): +0.2767
+  gap_random: -0.0427
+
+  Pares relacionados:
+    skip            ~ gram             cos=+0.586
+    espacio         ~ vectorial        cos=+0.538
+    redes           ~ neuronales       cos=+0.469
+    similitud       ~ semantica        cos=+0.448
+    palabra         ~ central          cos=+0.435
+    tokens          ~ cercanos         cos=+0.340
+    entrenamiento   ~ pesos            cos=+0.330
+    vectores        ~ embeddings       cos=+0.167
+    contexto        ~ ventana          cos=+0.132
+    transformers    ~ embeddings       cos=+0.090
+  Pares no relacionados:
+    minimizar       ~ one              cos=+0.308
+    numericas       ~ clusters         cos=+0.288
+    fija            ~ aprenden         cos=+0.215
+    sinonimos       ~ capa             cos=+0.171
+    circundante     ~ tsne             cos=+0.112
+    tsne            ~ entrenamiento    cos=+0.038
+    salida          ~ hot              cos=-0.031
+    largas          ~ ralo             cos=-0.051
+    buen            ~ gram             cos=-0.079
+    visualizar      ~ cbow             cos=-0.203
+
+--- Vecinos top-5 ---
+  embedding       → token(+0.70), buen(+0.47), proyecta(+0.37), agrupa(+0.36), participan(+0.34)
+  contexto        → local(+0.44), vocabulario(+0.40), del(+0.36), grandes(+0.35), palabra(+0.35)
+  transformers    → atencion(+0.59), mientras(+0.51), contextuales(+0.48), los(+0.44), modernos(+0.42)
+  redes           → entradas(+0.68), neuronales(+0.47), las(+0.46), necesitan(+0.29), numericas(+0.23)
+  entrenamiento   → ajusta(+0.57), error(+0.53), tamaño(+0.50), corpus(+0.41), durante(+0.41)
+  token           → embedding(+0.70), par(+0.59), espacio(+0.59), participan(+0.58), proyecta(+0.45)

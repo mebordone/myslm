@@ -1,0 +1,63 @@
+============================================================
+EXPERIMENTO: ventana4
+Fecha: 2026-07-22T12:37:54
+============================================================
+
+--- Hiperparámetros ---
+  name: ventana4
+  learning_rate: 0.01
+  embedding_size: 50
+  epochs_max: 2000
+  patience: 40
+  batch_size: 32
+  window_size: 4
+  optimizer: Adam
+
+--- Datos ---
+  n_sentences: 14
+  vocab_size (|V|): 116
+  n_pairs: 1160
+
+--- Entrenamiento ---
+  epochs_run: 285
+  best_loss: 2.596687
+  final_loss: 2.610080
+  early_stopped: True
+  wall_time_s: 5.15
+
+--- Calidad (similitud coseno) ---
+  mean_related: +0.4572
+  mean_unrelated: +0.1212
+  gap (rel - unrel): +0.3360
+  gap_random: -0.0427
+
+  Pares relacionados:
+    espacio         ~ vectorial        cos=+0.672
+    skip            ~ gram             cos=+0.628
+    similitud       ~ semantica        cos=+0.591
+    redes           ~ neuronales       cos=+0.578
+    palabra         ~ central          cos=+0.559
+    contexto        ~ ventana          cos=+0.407
+    transformers    ~ embeddings       cos=+0.393
+    tokens          ~ cercanos         cos=+0.383
+    entrenamiento   ~ pesos            cos=+0.282
+    vectores        ~ embeddings       cos=+0.079
+  Pares no relacionados:
+    sinonimos       ~ capa             cos=+0.324
+    salida          ~ hot              cos=+0.294
+    minimizar       ~ one              cos=+0.289
+    circundante     ~ tsne             cos=+0.201
+    numericas       ~ clusters         cos=+0.177
+    fija            ~ aprenden         cos=+0.113
+    largas          ~ ralo             cos=-0.016
+    buen            ~ gram             cos=-0.018
+    visualizar      ~ cbow             cos=-0.021
+    tsne            ~ entrenamiento    cos=-0.130
+
+--- Vecinos top-5 ---
+  embedding       → buen(+0.51), espacio(+0.48), proyecta(+0.48), un(+0.47), agrupa(+0.46)
+  contexto        → palabra(+0.59), participan(+0.50), local(+0.41), ventana(+0.41), define(+0.41)
+  transformers    → producen(+0.53), combinan(+0.48), los(+0.47), atencion(+0.47), modernos(+0.43)
+  redes           → neuronales(+0.58), las(+0.56), necesitan(+0.53), entradas(+0.51), numericas(+0.30)
+  entrenamiento   → participan(+0.60), minimizar(+0.56), durante(+0.42), modelo(+0.41), ajusta(+0.41)
+  token           → proyecta(+0.64), continuo(+0.63), un(+0.57), espacio(+0.47), cada(+0.46)

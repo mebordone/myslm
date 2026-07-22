@@ -1,0 +1,37 @@
+============================================================
+EXPERIMENTO: nb3_bpe
+fecha: 2026-07-22T14:56:08
+notebook: 03_bpe_tokenizacion.ipynb
+device: cuda
+============================================================
+
+--- Hiperparámetros ---
+  MAX_LINES: 5000
+  MERGE_SIZES: (500, 2000, 5000)
+  MAX_WORD_TYPES: 10000
+  BPE_FOR_SKIPGRAM: 2000
+  EMBEDDING_DIM: 64
+  WINDOW_SIZE: 3
+  NUM_NEGATIVES: 5
+  BATCH_SIZE: 512
+  LR: 0.01
+  MAX_STEPS: 1500
+
+--- Datos ---
+  n_lines: 3333
+  vocab_bpe: 1999
+  n_tokens_stream: 1188845
+  n_batches: 1500
+  n_pairs: 768000
+
+--- Métricas ---
+  avg_loss: 2.72766
+
+--- Artefactos ---
+  checkpoint: artifacts_bpe/skipgram_bpe_smoke.pt
+  merges_500: artifacts_bpe/bpe_merges_500.json
+  merges_2000: artifacts_bpe/bpe_merges_2000.json
+  merges_5000: artifacts_bpe/bpe_merges_5000.json
+
+--- Notas ---
+BPE didáctico + Skip-gram NS sobre subwords; MAX_STEPS=1500.

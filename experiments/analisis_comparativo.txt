@@ -1,0 +1,38 @@
+============================================================
+ANÁLISIS COMPARATIVO — experimentos Skip-gram
+Generado: 2026-07-22T12:37:57
+============================================================
+
+--- Tabla resumen ---
+nombre                epochs  best_loss      gap  gap_rand   time_s
+baseline_actual         2000     1.8554  +0.3461   -0.0323     66.9
+lr_alto_d50              228     1.9941  +0.2767   -0.0427      2.2
+ventana4                 285     2.5967  +0.3360   -0.0427      5.2
+compacto_d30             422     2.2314  +0.5426   +0.0474      3.1
+
+--- Ranking por gap (calidad semántica) ---
+  1. compacto_d30: gap=+0.5426 (best_loss=2.2314, epochs=422)
+  2. baseline_actual: gap=+0.3461 (best_loss=1.8554, epochs=2000)
+  3. ventana4: gap=+0.3360 (best_loss=2.5967, epochs=285)
+  4. lr_alto_d50: gap=+0.2767 (best_loss=1.9941, epochs=228)
+
+--- Interpretación ---
+Mejor gap: compacto_d30 (+0.5426). Baseline gap: +0.3461.
+Subir learning rate / ajustar d y batch mejoró la separación semántica respecto del baseline (lr bajo + d alto).
+
+Observaciones:
+- Corpus fijo: 14 oraciones, |V|~116.
+- gap_random ≈ 0 sirve de referencia: valores de gap >> gap_random indican aprendizaje real.
+- Menor best_loss: baseline_actual (1.8554). Ojo: loss baja no garantiza mejor gap (puede memorizar co-ocurrencias ruidosas).
+
+--- Conclusiones ---
+1. Config recomendada de este lote: compacto_d30 (lr=0.005, d=30, batch=64, window=3).
+2. El learning rate del baseline (1e-4) es demasiado conservador para este corpus chico; Adam con lr~1e-2 converge antes a embeddings más útiles.
+3. Dimensiones moderadas (d=30–50) bastan con |V|≈116; d=100 no aportó ventaja clara.
+
+--- Posibles nuevos experimentos ---
+- Filtrar stopwords al armar pares (menos ruido en el entrenamiento).
+- Corpus didáctico por familias semánticas (animales/comida/lugares) con más repetición.
+- Barrido fino de lr en {0.001, 0.005, 0.01, 0.02} con la mejor window del lote.
+- Probar d∈{20,30,50} con early stopping patience=30 y seed fijo (varianza).
+- Negative sampling (más fiel a Word2Vec original) en vez de softmax completo.

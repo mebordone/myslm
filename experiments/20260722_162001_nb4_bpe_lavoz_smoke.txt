@@ -1,0 +1,37 @@
+============================================================
+EXPERIMENTO: nb4_bpe_lavoz_smoke
+fecha: 2026-07-22T16:20:01
+notebook: 04_skipgram_bpe_lavoz.ipynb
+device: cuda
+============================================================
+
+--- Hiperparámetros ---
+  MYSLM_MODE: smoke
+  merges: bpe_merges_2000.json
+  EMBEDDING_DIM: 64
+  WINDOW_SIZE: 5
+  NUM_NEGATIVES: 5
+  BATCH_SIZE: 1024
+  LR: 0.01
+  EPOCHS: 1
+  MAX_STEPS: 500
+  MAX_LINES: 3000
+
+--- Datos ---
+  vocab_size: 1981
+  n_pairs: 512000
+  n_batches: 500
+
+--- Métricas ---
+  avg_loss: 2.89281
+  gap: 0.0667767
+  gap_rand: -0.114807
+  mean_rel: 0.663081
+  mean_unrel: 0.596304
+  train_time_s: 1.50664
+
+--- Artefactos ---
+  checkpoint: artifacts_bpe_lavoz/skipgram_bpe_smoke.pt
+
+--- Notas ---
+Skip-gram NS sobre BPE La Voz.

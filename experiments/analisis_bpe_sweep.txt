@@ -1,0 +1,40 @@
+============================================================
+ANÁLISIS COMPARATIVO — Skip-gram BPE (subset)
+Generado: 2026-07-22T16:19:07
+merges: bpe_merges_2000.json
+device: cuda
+protocolo: MAX_LINES=1500, MAX_STEPS=600, early_stop patience=3 cada 100 steps, encode cacheado
+============================================================
+
+--- Tabla resumen ---
+nombre                    gap    gap_r     loss   time_s  steps  d  w  k    lr  batch
+batch1024             +0.0931  -0.1148   2.8850      1.0    600   64  5  5 0.010  1024
+d50_w5_k5             +0.0701  -0.0645   2.9496      0.8    600   50  5  5 0.010   512
+lr_alto               +0.0563  -0.1148   3.7019      0.8    600   64  5  5 0.050   512
+d100_w5_k10           +0.0503  -0.0311   3.9501      0.9    600  100  5 10 0.010   512
+w3_k10                +0.0301  -0.1148   3.7635      0.9    600   64  3 10 0.010   512
+lr_bajo               +0.0256  -0.1148   2.9314      0.8    600   64  5  5 0.005   512
+d100_w3_k5            -0.0368  -0.0311   2.9105      0.8    600  100  3  5 0.010   512
+baseline_compact      -0.0464  -0.1148   2.8933      1.4    600   64  3  5 0.010   512
+
+--- Ranking por gap ---
+  1. batch1024: gap=+0.0931 time=1.0s
+  2. d50_w5_k5: gap=+0.0701 time=0.8s
+  3. lr_alto: gap=+0.0563 time=0.8s
+  4. d100_w5_k10: gap=+0.0503 time=0.9s
+  5. w3_k10: gap=+0.0301 time=0.9s
+  6. lr_bajo: gap=+0.0256 time=0.8s
+  7. d100_w3_k5: gap=-0.0368 time=0.8s
+  8. baseline_compact: gap=-0.0464 time=1.4s
+
+--- Ganador ---
+nombre: batch1024
+embedding_dim: 64
+window_size: 5
+num_negatives: 5
+lr: 0.01
+batch_size: 1024
+gap: +0.093108
+train_time_s: 1.03
+
+Pegar estos valores como defaults full en 04_skipgram_bpe_lavoz.ipynb.

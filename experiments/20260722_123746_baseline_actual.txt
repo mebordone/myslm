@@ -1,0 +1,63 @@
+============================================================
+EXPERIMENTO: baseline_actual
+Fecha: 2026-07-22T12:37:46
+============================================================
+
+--- Hiperparámetros ---
+  name: baseline_actual
+  learning_rate: 0.0001
+  embedding_size: 100
+  epochs_max: 2000
+  patience: 200
+  batch_size: 10
+  window_size: 2
+  optimizer: Adam
+
+--- Datos ---
+  n_sentences: 14
+  vocab_size (|V|): 116
+  n_pairs: 636
+
+--- Entrenamiento ---
+  epochs_run: 2000
+  best_loss: 1.855378
+  final_loss: 1.855535
+  early_stopped: False
+  wall_time_s: 66.90
+
+--- Calidad (similitud coseno) ---
+  mean_related: +0.4304
+  mean_unrelated: +0.0843
+  gap (rel - unrel): +0.3461
+  gap_random: -0.0323
+
+  Pares relacionados:
+    redes           ~ neuronales       cos=+0.659
+    similitud       ~ semantica        cos=+0.612
+    skip            ~ gram             cos=+0.604
+    espacio         ~ vectorial        cos=+0.536
+    palabra         ~ central          cos=+0.532
+    tokens          ~ cercanos         cos=+0.460
+    entrenamiento   ~ pesos            cos=+0.301
+    contexto        ~ ventana          cos=+0.276
+    transformers    ~ embeddings       cos=+0.166
+    vectores        ~ embeddings       cos=+0.158
+  Pares no relacionados:
+    numericas       ~ clusters         cos=+0.324
+    minimizar       ~ one              cos=+0.298
+    fija            ~ aprenden         cos=+0.194
+    salida          ~ hot              cos=+0.070
+    tsne            ~ entrenamiento    cos=+0.045
+    sinonimos       ~ capa             cos=+0.034
+    largas          ~ ralo             cos=-0.022
+    circundante     ~ tsne             cos=-0.024
+    visualizar      ~ cbow             cos=-0.030
+    buen            ~ gram             cos=-0.046
+
+--- Vecinos top-5 ---
+  embedding       → token(+0.74), buen(+0.61), agrupa(+0.52), proyecta(+0.50), separa(+0.38)
+  contexto        → local(+0.52), grandes(+0.44), palabra(+0.44), del(+0.43), vocabulario(+0.41)
+  transformers    → atencion(+0.64), mientras(+0.54), modernos(+0.54), los(+0.51), contextuales(+0.49)
+  redes           → neuronales(+0.66), entradas(+0.65), las(+0.55), necesitan(+0.46), numericas(+0.45)
+  entrenamiento   → ajusta(+0.50), cada(+0.45), el(+0.43), durante(+0.40), tamaño(+0.40)
+  token           → embedding(+0.74), proyecta(+0.63), par(+0.54), participan(+0.53), espacio(+0.50)
