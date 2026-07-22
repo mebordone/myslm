@@ -1,13 +1,14 @@
-# PyTorch con CUDA 12.8 (compatible con RTX 3090 / driver 580+)
+# PyTorch CUDA 12.8+ (wheels cu128; compatible con drivers recientes / RTX 3090)
 # Instalar con:
 #   pip install --upgrade -r requirements-cuda.txt
 --extra-index-url https://download.pytorch.org/whl/cu128
-torch
-matplotlib
-scikit-learn
-ipykernel
-jupyter
-numpy
-python-dotenv
-nbformat
-nbclient
+torch==2.13.0
+matplotlib==3.11.1
+scikit-learn==1.9.0
+numpy==2.5.1
+scipy==1.18.0
+ipykernel==7.3.0
+jupyter==1.1.1
+python-dotenv==1.2.2
+nbformat==5.10.4
+nbclient==0.11.0

@@ -20,6 +20,8 @@ FORCE_CPU = os.getenv("MYSLM_FORCE_CPU", "false").strip().lower() in (
     "yes",
 )
 
+SEED = int(os.getenv("MYSLM_SEED", "42"))
+
 
 def is_smoke() -> bool:
     return MODE == "smoke"
@@ -27,6 +29,31 @@ def is_smoke() -> bool:
 
 def is_full() -> bool:
     return MODE == "full"
+
+
+def corpus_path() -> Path:
+    """Ruta al corpus; override con MYSLM_CORPUS (relativa a ROOT o absoluta)."""
+    raw = os.getenv("MYSLM_CORPUS", "lavoztextodump.txt").strip()
+    p = Path(raw)
+    if not p.is_absolute():
+        p = ROOT / p
+    return p
+
+
+def ensure_corpus() -> Path:
+    """Devuelve el path del corpus o lanza FileNotFoundError con hint de setup."""
+    p = corpus_path()
+    if p.exists() and p.stat().st_size > 1000:
+        return p
+    gz = ROOT / "data" / "lavoztextodump.txt.gz"
+    hint = (
+        f"Corpus no encontrado: {p}\n"
+        "  Ejecutá: ./scripts/setup.sh\n"
+        "  o: gzip -dc data/lavoztextodump.txt.gz > lavoztextodump.txt"
+    )
+    if gz.exists():
+        raise FileNotFoundError(hint)
+    raise FileNotFoundError(hint + f"\n  También falta {gz}")
 
 
 def device():
@@ -98,6 +125,8 @@ def print_banner(notebook: str):
     dev = device()
     print(f"notebook={notebook}")
     print(f"MYSLM_MODE={MODE}  (smoke={is_smoke()})")
+    print(f"SEED={SEED}")
+    print(f"corpus={corpus_path()}")
     print(f"device={dev}")
     if str(dev) == "cuda":
         import torch

@@ -12,6 +12,7 @@ import torch
 
 from experiment_log import write_experiment_log
 from bpe_codec import load_merges
+import myslm_config as cfg
 from skipgram_bpe_train import TrainConfig, build_sym_vocab, train_skipgram_bpe
 
 ROOT = Path(__file__).resolve().parent
@@ -62,7 +63,8 @@ def main():
         print(f"GPU: {torch.cuda.get_device_name(0)}")
 
     merges = load_merges(merges_path)
-    corpus = ROOT / "lavoztextodump.txt"
+    corpus = cfg.corpus_path()
+    cfg.ensure_corpus()
     print(f"Pre-encode corpus MAX_LINES={SWEEP_MAX_LINES} (compartido por todos los trials)...")
     t0 = time.perf_counter()
     vocab_cache = build_sym_vocab(

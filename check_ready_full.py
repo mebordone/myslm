@@ -76,11 +76,12 @@ def main() -> int:
 
     # 3 corpus
     print("\n[3] Corpus")
-    corpus = ROOT / "lavoztextodump.txt"
-    if corpus.exists() and corpus.stat().st_size > 1000:
-        ok(f"{corpus.name} ({corpus.stat().st_size/1e6:.1f} MB)")
-    else:
-        fail("falta lavoztextodump.txt")
+    try:
+        import myslm_config as cfg
+        corpus = cfg.ensure_corpus()
+        ok(f"{corpus} ({corpus.stat().st_size/1e6:.1f} MB)")
+    except Exception as e:
+        fail(str(e).split(chr(10))[0])
 
     # 4 notebooks
     print("\n[4] Notebooks")
