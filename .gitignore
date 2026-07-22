@@ -1,0 +1,22 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+
+# Datos locales (corpus grande; no versionar)
+lavoztextodump.txt
+
+# Checkpoints PyTorch (se regeneran al entrenar)
+*.pt
+
+# Mantener carpetas de artefactos
+!artifacts_*/.gitkeep
+
+# Cachés / temporales
+experiments/bpe_sweep/
+*.png
+!artifacts_*/**/*.png

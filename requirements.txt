@@ -1,0 +1,12 @@
+matplotlib
+scikit-learn
+ipykernel
+jupyter
+python-dotenv
+nbformat
+nbclient
+numpy
+# Instalá PyTorch aparte (CPU o CUDA):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   o: pip install -r requirements-cuda.txt
+
