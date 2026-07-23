@@ -43,5 +43,5 @@ fi
 echo "==> listo"
 echo "    source .venv/bin/activate"
 echo "    make check"
-echo "    # o abrí 01_word2vec_skipgram_didactico.ipynb"
+echo "    # o abrí notebooks/01_skipgram_didactico.ipynb"
 echo "    # CUDA: pip install -r requirements-cuda.txt"

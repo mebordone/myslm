@@ -10,19 +10,21 @@ from pathlib import Path
 
 import torch
 
-from experiment_log import write_experiment_log
-from bpe_codec import load_merges
-import myslm_config as cfg
-from skipgram_bpe_train import TrainConfig, build_sym_vocab, train_skipgram_bpe
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 
-ROOT = Path(__file__).resolve().parent
+from myslm.logging_utils import write_experiment_log
+from myslm.bpe import load_merges
+from myslm import config as cfg
+from myslm.train_skipgram_bpe import TrainConfig, build_sym_vocab, train_skipgram_bpe
+
 EXP_DIR = ROOT / "experiments" / "bpe_sweep"
 EXP_DIR.mkdir(parents=True, exist_ok=True)
 
 MERGES_CANDIDATES = [
-    ROOT / "artifacts_bpe" / "bpe_merges_2000.json",
-    ROOT / "artifacts_bpe" / "bpe_merges_5000.json",
-    ROOT / "artifacts_bpe" / "bpe_merges_500.json",
+    ROOT / "artifacts" / "bpe" / "bpe_merges_2000.json",
+    ROOT / "artifacts" / "bpe" / "bpe_merges_5000.json",
+    ROOT / "artifacts" / "bpe" / "bpe_merges_500.json",
 ]
 
 # Subset más chico que 5000 para que el encode BPE (Python) sea viable
@@ -35,7 +37,7 @@ def pick_merges() -> Path:
         if p.exists():
             return p
     raise FileNotFoundError(
-        "No hay merges BPE. Corré primero 03_bpe_tokenizacion.ipynb (full o smoke)."
+        "No hay merges BPE. Corré primero notebooks/03_bpe.ipynb (full o smoke)."
     )
 
 
@@ -181,7 +183,7 @@ def main():
             f"gap: {winner['gap']:+.6f}",
             f"train_time_s: {winner['train_time_s']:.2f}",
             "",
-            "Pegar estos valores como defaults full en 04_skipgram_bpe_lavoz.ipynb.",
+            "Pegar estos valores como defaults full en notebooks/04_skipgram_bpe.ipynb.",
             "",
         ]
     )

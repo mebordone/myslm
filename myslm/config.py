@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
+
+# myslm/config.py → raíz del repo = parents[1]
+ROOT = Path(__file__).resolve().parents[1]
 
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / ".env")
 
 MODE = os.getenv("MYSLM_MODE", "smoke").strip().lower()
@@ -21,6 +24,22 @@ FORCE_CPU = os.getenv("MYSLM_FORCE_CPU", "false").strip().lower() in (
 )
 
 SEED = int(os.getenv("MYSLM_SEED", "42"))
+
+
+def ensure_repo_on_path():
+    """Útil desde notebooks abiertos con cwd=notebooks/."""
+    root_s = str(ROOT)
+    if root_s not in sys.path:
+        sys.path.insert(0, root_s)
+
+
+def artifacts_dir(*parts: str) -> Path:
+    """artifacts/didactico, artifacts/lavoz, etc."""
+    p = ROOT / "artifacts"
+    for part in parts:
+        p = p / part
+    p.mkdir(parents=True, exist_ok=True)
+    return p
 
 
 def is_smoke() -> bool:
@@ -51,9 +70,7 @@ def ensure_corpus() -> Path:
         "  Ejecutá: ./scripts/setup.sh\n"
         "  o: gzip -dc data/lavoztextodump.txt.gz > lavoztextodump.txt"
     )
-    if gz.exists():
-        raise FileNotFoundError(hint)
-    raise FileNotFoundError(hint + f"\n  También falta {gz}")
+    raise FileNotFoundError(hint)
 
 
 def device():
@@ -75,6 +92,8 @@ def nb2_profile():
             "MAX_STEPS": 200,
             "LOG_EVERY": 20,
             "MAX_VOCAB_CAP": 5000,
+            "EARLY_STOP_PATIENCE": 3,
+            "EARLY_STOP_EVERY": 50,
         }
     return {
         "MAX_LINES": None,
@@ -82,6 +101,8 @@ def nb2_profile():
         "MAX_STEPS": None,
         "LOG_EVERY": 200,
         "MAX_VOCAB_CAP": None,
+        "EARLY_STOP_PATIENCE": 3,
+        "EARLY_STOP_EVERY": 500,
     }
 
 
@@ -101,7 +122,7 @@ def nb3_profile():
 
 
 def nb4_profile():
-    """Perfil smoke/full para notebook 4 (Skip-gram BPE). Hypers base; el sweep puede sobreescribir."""
+    """Perfil smoke/full para notebook 4 (Skip-gram BPE)."""
     if is_smoke():
         return {
             "MAX_LINES": 3000,
@@ -117,7 +138,7 @@ def nb4_profile():
         "MAX_STEPS": None,
         "LOG_EVERY": 200,
         "EARLY_STOP_PATIENCE": 2,
-        "EARLY_STOP_EVERY": None,  # por epoch
+        "EARLY_STOP_EVERY": None,
     }
 
 
@@ -127,6 +148,7 @@ def print_banner(notebook: str):
     print(f"MYSLM_MODE={MODE}  (smoke={is_smoke()})")
     print(f"SEED={SEED}")
     print(f"corpus={corpus_path()}")
+    print(f"ROOT={ROOT}")
     print(f"device={dev}")
     if str(dev) == "cuda":
         import torch

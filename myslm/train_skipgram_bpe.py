@@ -16,7 +16,7 @@ import torch.nn.functional as F
 import torch.optim as optim
 from torch.utils.data import DataLoader, IterableDataset
 
-from bpe_codec import clean_line, encode_words, load_merges, word_tokenize
+from myslm.bpe import clean_line, encode_words, load_merges, word_tokenize
 
 STOPWORDS = {
     "de", "la", "que", "el", "en", "y", "a", "los", "se", "por", "del", "las",
@@ -125,7 +125,7 @@ def encode_corpus_lines(
     filter_stopwords: bool,
 ) -> List[List[str]]:
     """Encode una sola vez (caro). Cache por tipo de palabra."""
-    from bpe_codec import apply_merges_to_word
+    from myslm.bpe import apply_merges_to_word
 
     word_cache: Dict[str, List[str]] = {}
     encoded: List[List[str]] = []
@@ -245,7 +245,7 @@ def make_negative_table(freqs: np.ndarray, table_size: int = 1_000_000) -> np.nd
 
 
 def compose_word_vector(word: str, merges, sym2idx, emb: np.ndarray) -> Optional[np.ndarray]:
-    from bpe_codec import apply_merges_to_word
+    from myslm.bpe import apply_merges_to_word
 
     toks = apply_merges_to_word(word, merges)
     idxs = [sym2idx[t] for t in toks if t in sym2idx]
@@ -263,7 +263,7 @@ def resolve_word(w: str, known: set) -> Optional[str]:
 
 @torch.no_grad()
 def evaluate_gap(model, merges, sym2idx, device) -> Dict[str, float]:
-    from bpe_codec import apply_merges_to_word
+    from myslm.bpe import apply_merges_to_word
 
     emb = model.in_embed.weight.detach().cpu().numpy()
     # Build word vectors for all words appearing in eval pairs

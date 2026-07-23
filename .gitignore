@@ -13,14 +13,14 @@ lavoztextodump.txt
 # Checkpoints PyTorch (se regeneran al entrenar)
 *.pt
 # Excepción: smoke BPE para abrir nb5 sin reentrenar
-!artifacts_bpe_lavoz/
-!artifacts_bpe_lavoz/**/
-!artifacts_bpe_lavoz/skipgram_bpe_smoke.pt
+!artifacts/bpe_lavoz/
+!artifacts/bpe_lavoz/**/
+!artifacts/bpe_lavoz/skipgram_bpe_smoke.pt
 
 # Mantener carpetas de artefactos
-!artifacts_*/.gitkeep
+!artifacts/**/.gitkeep
 
 # Cachés / temporales
 experiments/bpe_sweep/
 *.png
-!artifacts_*/**/*.png
+!artifacts/**/*.png
