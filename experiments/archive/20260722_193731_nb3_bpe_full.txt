@@ -1,0 +1,27 @@
+============================================================
+EXPERIMENTO: nb3_bpe_full
+fecha: 2026-07-22T19:37:31
+notebook: 03_bpe_tokenizacion.ipynb
+device: cuda
+============================================================
+
+--- Hiperparámetros ---
+  MYSLM_MODE: full
+  MAX_LINES: 5000
+  MAX_WORD_TYPES: 10000
+  MERGE_SIZES: [500, 2000, 5000]
+
+--- Datos ---
+  n_lines: 3333
+  n_types_all: 39852
+  n_types_bpe: 10000
+  merge_files: ['bpe_merges_2000.json', 'bpe_merges_500.json', 'bpe_merges_5000.json']
+
+--- Métricas ---
+  bpe_train_s: 40.5579
+
+--- Artefactos ---
+  out_dir: artifacts_bpe
+
+--- Notas ---
+Solo BPE; Skip-gram en notebook 04.

@@ -1,0 +1,43 @@
+============================================================
+EXPERIMENTO: nb2_lavoz_full
+fecha: 2026-07-22T18:07:11
+notebook: 02_word2vec_lavoz_negative_sampling.ipynb
+device: cuda
+============================================================
+
+--- Hiperparámetros ---
+  SMOKE_TEST: False
+  FILTER_STOPWORDS: True
+  EMBEDDING_DIM: 100
+  WINDOW_SIZE: 5
+  NUM_NEGATIVES: 10
+  MIN_COUNT: 5
+  MAX_VOCAB: 30000
+  BATCH_SIZE: 512
+  LR: 0.01
+  EPOCHS: 5
+  MAX_STEPS: None
+
+--- Datos ---
+  vocab_size: 30000
+  n_tokens_raw: 5514443
+  n_batches: 24000
+  n_pairs: 12288000
+
+--- Métricas ---
+  avg_loss: 3.49417
+  stopped_early: True
+  best_loss: 3.46219
+  train_time_s: 47.8671
+  pairs_per_sec_stable: 259626
+  mean_rel: 0.170538
+  mean_unrel: -0.0322315
+  gap: 0.202769
+  gap_rand: -0.102328
+
+--- Artefactos ---
+  checkpoint: artifacts_lavoz/skipgram_ns_full.pt
+  tsne: artifacts_lavoz/embeddings_tsne_muestra.png
+
+--- Notas ---
+Negative sampling sobre La Voz; stopwords filtradas en pares; gap dominio diario.
