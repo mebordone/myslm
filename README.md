@@ -17,7 +17,7 @@ make check
 Abrí las notebooks en orden, o solo el visualizador (usa el checkpoint **smoke** versionado):
 
 ```bash
-# Jupyter / VS Code → 05_visualizador_embeddings_bpe.ipynb
+# Jupyter / VS Code → notebooks/05_visualizador.ipynb
 ```
 
 Guía pedagógica corta: [`docs/RECORRIDO.md`](docs/RECORRIDO.md).  
@@ -27,15 +27,17 @@ Informe de corridas: [`experiments/INFORME_FINAL.md`](experiments/INFORME_FINAL.
 
 | # | Notebook | Qué enseña |
 |--|--|--|
-| 1 | [`01_word2vec_skipgram_didactico.ipynb`](01_word2vec_skipgram_didactico.ipynb) | Skip-gram + softmax (corpus chico) |
-| 2 | [`02_word2vec_lavoz_negative_sampling.ipynb`](02_word2vec_lavoz_negative_sampling.ipynb) | La Voz + negative sampling |
-| 3 | [`03_bpe_tokenizacion.ipynb`](03_bpe_tokenizacion.ipynb) | BPE; guarda merges |
-| 4 | [`04_skipgram_bpe_lavoz.ipynb`](04_skipgram_bpe_lavoz.ipynb) | Skip-gram sobre BPE |
-| 5 | [`05_visualizador_embeddings_bpe.ipynb`](05_visualizador_embeddings_bpe.ipynb) | Mapa 2D + analogías |
+| 1 | [`notebooks/01_skipgram_didactico.ipynb`](notebooks/01_skipgram_didactico.ipynb) | Skip-gram + softmax (corpus chico) |
+| 2 | [`notebooks/02_lavoz_negative_sampling.ipynb`](notebooks/02_lavoz_negative_sampling.ipynb) | La Voz + negative sampling |
+| 3 | [`notebooks/03_bpe.ipynb`](notebooks/03_bpe.ipynb) | BPE; guarda merges |
+| 4 | [`notebooks/04_skipgram_bpe.ipynb`](notebooks/04_skipgram_bpe.ipynb) | Skip-gram sobre BPE |
+| 5 | [`notebooks/05_visualizador.ipynb`](notebooks/05_visualizador.ipynb) | Mapa 2D + analogías |
 
 ```text
 01 → 02 → 03 → 04 → 05
 ```
+
+Ejecutá con cwd = raíz del repo (o usá la celda bootstrap de cada notebook si el kernel arranca en `notebooks/`).
 
 ## Smoke vs full
 
@@ -87,8 +89,8 @@ cp -n .env.example .env
 
 ## Experimentos
 
-- [`run_experiments.py`](run_experiments.py) — Softmax (nb1)
-- [`run_experiments_bpe.py`](run_experiments_bpe.py) — Skip-gram BPE
+- [`scripts/run_experiments.py`](scripts/run_experiments.py) — Softmax (nb1)
+- [`scripts/run_experiments_bpe.py`](scripts/run_experiments_bpe.py) — Skip-gram BPE
 - Análisis canónicos en [`experiments/`](experiments/); logs crudos en `experiments/archive/`
 
 Ganador BPE de referencia: **batch1024** (`d=64`, `window=5`, `k=5`, `lr=0.01`, `batch=1024`).
@@ -97,14 +99,22 @@ Ganador BPE de referencia: **batch1024** (`d=64`, `window=5`, `k=5`, `lr=0.01`, 
 
 ```text
 myslm/
-├── 01_…05_*.ipynb
-├── scripts/setup.sh
-├── myslm_config.py
-├── bpe_codec.py / skipgram_bpe_train.py
+├── notebooks/01_…05_*.ipynb
+├── myslm/                 # paquete (config, bpe, train, logging)
+├── scripts/               # setup, check_ready_full, barridos
 ├── data/lavoztextodump.txt.gz
-├── artifacts_bpe_lavoz/skipgram_bpe_smoke.pt   # para nb5 sin reentrenar
+├── artifacts/{didactico,lavoz,bpe,bpe_lavoz}/
+├── artifacts/bpe_lavoz/skipgram_bpe_smoke.pt   # nb5 sin reentrenar
 ├── docs/RECORRIDO.md
 └── experiments/
+```
+
+Imports típicos:
+
+```python
+from myslm import config as cfg
+from myslm.logging_utils import write_experiment_log
+from myslm.bpe import load_merges
 ```
 
 ## Licencia

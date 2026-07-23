@@ -8,24 +8,24 @@
 
 | # | Notebook | Rol |
 |--|--|--|
-| 1 | `01_word2vec_skipgram_didactico.ipynb` | Softmax Skip-gram didáctico |
-| 2 | `02_word2vec_lavoz_negative_sampling.ipynb` | La Voz palabra + negative sampling |
-| 3 | `03_bpe_tokenizacion.ipynb` | Solo BPE → `artifacts_bpe/bpe_merges_*.json` |
-| 4 | `04_skipgram_bpe_lavoz.ipynb` | Skip-gram NS sobre BPE |
-| 5 | `05_visualizador_embeddings_bpe.ipynb` | Mapa + analogías (vectores compuestos) |
+| 1 | `notebooks/01_skipgram_didactico.ipynb` | Softmax Skip-gram didáctico |
+| 2 | `notebooks/02_lavoz_negative_sampling.ipynb` | La Voz palabra + negative sampling |
+| 3 | `notebooks/03_bpe.ipynb` | Solo BPE → `artifacts/bpe/bpe_merges_*.json` |
+| 4 | `notebooks/04_skipgram_bpe.ipynb` | Skip-gram NS sobre BPE |
+| 5 | `notebooks/05_visualizador.ipynb` | Mapa + analogías (vectores compuestos) |
 
 ## Cómo correr full
 
 ```text
 1. En .env: MYSLM_MODE=full
-2. Ejecutar en orden: 01 → 02 → 03 → 04 → 05
+2. Ejecutar en orden: notebooks/01 → 02 → 03 → 04 → 05
 3. No saltear 03 antes de 04 (merges) ni 04 antes de 05 (checkpoint)
-4. Opcional: python check_ready_full.py
+4. Opcional: python scripts/check_ready_full.py
 ```
 
 Para desarrollo: `MYSLM_MODE=smoke` (límites de líneas/steps).
 
-## Barrido Skip-gram BPE (`run_experiments_bpe.py`)
+## Barrido Skip-gram BPE (`scripts/run_experiments_bpe.py`)
 
 Protocolo: CUDA, `MAX_LINES=1500`, `MAX_STEPS=600`, early stop, encode BPE cacheado.
 
@@ -42,25 +42,25 @@ Detalle: `experiments/analisis_bpe_sweep.txt`.
 ## Resultados de corridas clave
 
 ### Nb1 (didáctico, compacto_d30)
-- gap ≈ +0.46, early stop ~414 epochs — ver logs previos / `artifacts_didactico/`.
+- gap ≈ +0.46, early stop ~414 epochs — ver logs previos / `artifacts/didactico/`.
 
 ### Nb2 (palabra + NS)
 - Hypers: d=100, w=5, k=10, lr=0.01, stopwords on, epochs=5 (full).
-- Mode vía `myslm_config`.
+- Mode vía `myslm.config`.
 
 ### Nb3 (BPE)
 - Smoke validado: merges 500 en ~2 s.
-- Full: merges 500/2000/5000 en `artifacts_bpe/` (usar preferente 2000 para nb4).
+- Full: merges 500/2000/5000 en `artifacts/bpe/` (usar preferente 2000 para nb4).
 
 ### Nb4 full (ganador del sweep)
 - `MYSLM_MODE=full`, merges 2000, 3 epochs, CUDA.
 - encode+vocab ≈ 74 s (cache por tipo de palabra).
 - ~190k batches, ~195M pares, loss≈2.61, **gap=+0.11**, ~6 min train.
-- Artefacto: `artifacts_bpe_lavoz/skipgram_bpe_full.pt`
+- Artefacto: `artifacts/bpe_lavoz/skipgram_bpe_full.pt`
 
 ### Nb5
 - Carga full si existe; compone palabra = media de subwords.
-- Mapa: `artifacts_bpe_lavoz/mapa_conceptos.png`
+- Mapa: `artifacts/bpe_lavoz/mapa_conceptos.png`
 - Analogías: útiles como demo; en corpus periodístico son frágiles.
 
 ## Conclusiones
@@ -88,9 +88,9 @@ Detalle: `experiments/analisis_bpe_sweep.txt`.
 
 | Pieza | Path |
 |--|--|
-| Config | `myslm_config.py`, `.env` / `.env.example` |
-| BPE codec | `bpe_codec.py` |
-| Train NS BPE | `skipgram_bpe_train.py` |
-| Barrido | `run_experiments_bpe.py` |
-| Ready-for-full | `check_ready_full.py` |
+| Config | `myslm/config.py`, `.env` / `.env.example` |
+| BPE codec | `myslm/bpe.py` |
+| Train NS BPE | `myslm/train_skipgram_bpe.py` |
+| Barrido | `scripts/run_experiments_bpe.py` |
+| Ready-for-full | `scripts/check_ready_full.py` |
 | Logs | `experiments/`, `experiments/bpe_sweep/` |
